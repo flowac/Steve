@@ -7,7 +7,7 @@ import {
 import { postMessage, createAdaptivePoller } from './chat-client.js';
 
 const THEME_STORAGE_KEY = 'steve_theme_v1';
-const HANDLE_STORAGE_KEY = 'steve_handle_v1';
+const HANDLE_STORAGE_KEY = 'steve_handle_v2';
 
 const portraitBtn = document.getElementById('portrait-btn');
 const lightboxModal = document.getElementById('lightbox-modal');
