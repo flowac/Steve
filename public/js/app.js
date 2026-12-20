@@ -7,7 +7,7 @@ import {
 import { postMessage, createAdaptivePoller } from './chat-client.js';
 
 const THEME_STORAGE_KEY = 'steve_theme_v1';
-const HANDLE_STORAGE_KEY = 'steve_handle_v2';
+const HANDLE_STORAGE_KEY = 'steve_handle_v1';
 
 const portraitBtn = document.getElementById('portrait-btn');
 const lightboxModal = document.getElementById('lightbox-modal');
@@ -20,6 +20,7 @@ const newMessagesBtn = document.getElementById('new-messages-btn');
 const chatAnnouncer = document.getElementById('chat-announcer');
 const chatForm = document.getElementById('chat-form');
 const handleInput = document.getElementById('handle-input');
+const rerollHandleBtn = document.getElementById('reroll-handle-btn');
 const messageInput = document.getElementById('message-input');
 const charCounter = document.getElementById('char-counter');
 const sendBtn = document.getElementById('send-btn');
@@ -197,6 +198,15 @@ function initHandle() {
 initHandle();
 handleInput.addEventListener('change', () => {
   safeStorageSet(HANDLE_STORAGE_KEY, handleInput.value.trim());
+});
+rerollHandleBtn.addEventListener('click', () => {
+  const prev = handleInput.value.trim();
+  let next = generateDefaultHandle();
+  for (let i = 0; i < 5 && next === prev; i += 1) {
+    next = generateDefaultHandle();
+  }
+  handleInput.value = next;
+  safeStorageSet(HANDLE_STORAGE_KEY, next);
 });
 
 /* --- Composer Status & Counter --- */
