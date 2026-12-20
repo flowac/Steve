@@ -15,6 +15,7 @@ function jsonResponse(data, status = 200, extraHeaders = {}) {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
       ...extraHeaders,
     },
   });
@@ -40,7 +41,10 @@ async function handleGet(request, env) {
   if (afterId !== null && messages.length === 0) {
     return new Response(null, {
       status: 204,
-      headers: { 'Cache-Control': 'no-store' },
+      headers: {
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
     });
   }
 

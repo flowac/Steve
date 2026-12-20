@@ -8,10 +8,14 @@ import {
   validateUsername,
 } from '../public/js/moderation.js';
 
-test('normalizeMessage collapses whitespace/control chars and preserves original text', () => {
+test('normalizeMessage collapses whitespace/control chars and strips invisible/bidi chars', () => {
   assert.equal(normalizeMessage('  Justice   For\n\tSteve !  '), 'Justice For Steve !');
   assert.equal(normalizeMessage('Café\r\nNight   City'), 'Café Night City');
   assert.equal(normalizeMessage('   \n\t  '), '');
+  // Bidi override and zero-width padding stripped from stored message text
+  assert.equal(normalizeMessage('hey\u200B\u202E\uFEFF'), 'hey');
+  // ZWJ emoji remains intact
+  assert.equal(normalizeMessage('👨‍👩‍👧'), '👨‍👩‍👧');
 });
 
 test('140-char Unicode code-point parity', () => {

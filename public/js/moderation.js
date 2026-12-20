@@ -6,6 +6,8 @@ export const MIN_USERNAME_LENGTH = 2;
 export const MAX_USERNAME_LENGTH = 24;
 
 const INVISIBLE_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u034F\u061C\u180E]/g;
+// Same as INVISIBLE_RE minus U+200D (ZWJ) so multi-codepoint emoji remain intact in stored messages.
+const MESSAGE_INVISIBLE_RE = /[\u200B\u200C\u200E\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD\u034F\u061C\u180E]/g;
 const CONTROL_AND_WS_RE = /[\u0000-\u001F\u007F\s]+/g;
 
 const HOMOGLYPH_MAP = new Map([
@@ -271,7 +273,10 @@ export function hasProfanity(raw) {
 
 export function normalizeMessage(raw) {
   if (typeof raw !== 'string') return '';
-  return raw.replace(CONTROL_AND_WS_RE, ' ').trim();
+  return raw
+    .replace(MESSAGE_INVISIBLE_RE, '')
+    .replace(CONTROL_AND_WS_RE, ' ')
+    .trim();
 }
 
 export function validateMessage(raw) {
