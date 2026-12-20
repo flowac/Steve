@@ -1,6 +1,0 @@
-name = "justiceforsteve"
-compatibility_date = "2026-01-01"
-pages_build_output_dir = "public"
-
-# D1 binding `DB` is configured in the Cloudflare Pages dashboard
-# (Settings -> Bindings -> D1 database) to keep public repo config clean.
