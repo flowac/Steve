@@ -92,14 +92,78 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* --- Handle Persistence --- */
+const NETRUNNER_HANDLES = [
+  'zero_kelvin',
+  'proxyghost',
+  'nulltrace',
+  'chrome_moth',
+  'rainwire',
+  'deadsector',
+  'solderburn',
+  'glass_daemon',
+  'packetrat',
+  'static_echo',
+  'hex_drift',
+  'coldboot',
+  'arc_fault',
+  'copperhead',
+  'bitrot',
+  'signal_loss',
+  'neon_rust',
+  'burnt_ram',
+  'blackout_v',
+  'grid_wraith',
+  'data_leach',
+  'night_relay',
+  'cinder_line',
+  'echo_shard',
+  'wiretap',
+  'kestrel_x',
+  'ice_shard',
+  'sub_level',
+  'glitch_fox',
+  'rust_jack',
+];
+
+const PLAIN_PREFIXES = [
+  'anonymous',
+  'anon',
+  'runner',
+  'guest',
+  'user',
+  'lurker',
+  'visitor',
+  'citizen',
+  'choom',
+  'stranger',
+  'nobody',
+  'nc_local',
+];
+
+function generateDefaultHandle() {
+  if (Math.random() < 0.5) {
+    const prefix = PLAIN_PREFIXES[Math.floor(Math.random() * PLAIN_PREFIXES.length)];
+    if (prefix === 'anonymous' || prefix === 'nobody') {
+      return Math.random() < 0.5 ? prefix : `${prefix}_${Math.floor(10 + Math.random() * 90)}`;
+    }
+    return `${prefix}_${Math.floor(10 + Math.random() * 90)}`;
+  }
+
+  const base = NETRUNNER_HANDLES[Math.floor(Math.random() * NETRUNNER_HANDLES.length)];
+  if (Math.random() < 0.45) {
+    const num = Math.floor(2 + Math.random() * 98);
+    return `${base}_${num}`;
+  }
+  return base;
+}
+
 function initHandle() {
   const saved = safeStorageGet(HANDLE_STORAGE_KEY);
   if (saved && saved.trim()) {
     handleInput.value = saved;
     return;
   }
-  const suffix = String(Math.floor(10 + Math.random() * 90));
-  const generated = `Runner_${suffix}`;
+  const generated = generateDefaultHandle();
   handleInput.value = generated;
   safeStorageSet(HANDLE_STORAGE_KEY, generated);
 }
