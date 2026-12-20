@@ -35,6 +35,24 @@
               </button>
             </div>
           </div>
+          <nav class="relay-strip" aria-label="77Net Relays">
+            <span class="relay-label">SPONSORED BY</span>
+            <a
+              href="https://sunsetmotel.pages.dev"
+              class="relay-link"
+              rel="noopener noreferrer"
+            >
+              Sunset Motel
+            </a>
+            <span class="relay-sep" aria-hidden="true">·</span>
+            <a
+              href="https://justiceforozob.pages.dev"
+              class="relay-link"
+              rel="noopener noreferrer"
+            >
+              Justice For Ozob
+            </a>
+          </nav>
         </div>
       </section>
 
@@ -137,12 +155,31 @@
                 </button>
               </div>
 
-              <div
-                id="composer-status"
-                class="composer-status"
-                role="status"
-                aria-live="polite"
-              ></div>
+              <div class="composer-footer-row">
+                <div
+                  id="composer-status"
+                  class="composer-status"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+                <div class="composer-tools">
+                  <button
+                    type="button"
+                    id="restore-hidden-btn"
+                    class="btn btn-tool"
+                    hidden
+                  >
+                    [ RESTORE (0) ]
+                  </button>
+                  <button
+                    type="button"
+                    id="elevate-btn"
+                    class="btn btn-tool"
+                  >
+                    [ ELEVATE ACCESS ]
+                  </button>
+                </div>
+              </div>
             </form>
           </div>
         </div>
@@ -171,6 +208,66 @@
             alt="Steve sitting on the concrete front steps of a Night City apartment building at dusk"
             class="lightbox-img"
           />
+        </div>
+      </div>
+    </div>
+
+    <!-- Breach Protocol Minigame Modal -->
+    <div
+      id="breach-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="breach-title"
+      hidden
+    >
+      <div class="modal-box breach-box">
+        <div class="modal-header">
+          <h2 id="breach-title" class="modal-title">Breach Protocol // LOCAL_PURGE.EXE</h2>
+          <button type="button" id="breach-close" class="btn">
+            Close [Esc]
+          </button>
+        </div>
+        <div class="modal-body breach-body">
+          <div class="breach-topbar">
+            <div class="breach-stat">
+              <span class="breach-label">BREACH_TIME</span>
+              <span id="breach-timer" class="breach-timer">30.0s</span>
+            </div>
+            <div class="breach-stat">
+              <span class="breach-label">BUFFER</span>
+              <div id="breach-buffer" class="breach-slots" aria-label="Code buffer"></div>
+            </div>
+          </div>
+
+          <div class="breach-layout">
+            <div class="breach-matrix-panel">
+              <div class="breach-label">CODE_MATRIX</div>
+              <div
+                id="breach-matrix"
+                class="breach-matrix"
+                role="grid"
+                aria-label="5 by 5 hex code matrix"
+              ></div>
+            </div>
+
+            <div class="breach-daemon-panel">
+              <div class="breach-label">DAEMON: LOCAL_PURGE.EXE</div>
+              <div id="breach-sequence" class="breach-sequence" aria-label="Target daemon sequence"></div>
+              <p class="breach-hint">
+                Pick cells alternating ROW → COL → ROW starting at Row 1. Timer begins on first pick.
+              </p>
+              <div id="breach-result" class="breach-result" role="status" aria-live="polite"></div>
+              <div class="breach-actions">
+                <button type="button" id="breach-retry" class="btn" hidden>
+                  [ RETRY ]
+                </button>
+                <button type="button" id="breach-deploy" class="btn btn-send" hidden>
+                  [ DEPLOY ]
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

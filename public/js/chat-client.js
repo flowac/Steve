@@ -109,6 +109,9 @@ export function createAdaptivePoller({ getLastId, onMessages, onStatusChange }) 
         backoffIndex = 0;
         onMessages(messages, lastId === null);
       } else {
+        if (lastId === null) {
+          onMessages([], true);
+        }
         backoffIndex = Math.min(backoffIndex + 1, POLL_BACKOFF_MS.length - 1);
       }
     } catch {
@@ -148,6 +151,17 @@ export function createAdaptivePoller({ getLastId, onMessages, onStatusChange }) 
       backoffIndex = 0;
       if (!document.hidden && !stopped) {
         scheduleNext(POLL_BACKOFF_MS[0]);
+      }
+    },
+    reload() {
+      backoffIndex = 0;
+      clearTimer();
+      if (!stopped && !document.hidden) {
+        if (inFlight) {
+          scheduleNext(200);
+        } else {
+          void pollOnce();
+        }
       }
     },
     stop() {

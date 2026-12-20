@@ -5,6 +5,8 @@ Cyberpunk Blackwall live chat board built for **Cloudflare Pages + Cloudflare D1
 ## Features
 
 - **77Net/Chat Blackwall UI**: Double-rail crossing-corner frames, system monospace typography, high-contrast `LIGHT / DARK` toggle, and a `Media Inspector` lightbox for Steve's portrait.
+- **Breach Protocol Local Purge (`public/js/breach.js`)**: Hidden `[ ELEVATE ACCESS ]` Cyberpunk 2077 Breach Protocol minigame (`5x5` matrix, 3-byte daemon sequence, 5-slot buffer, `30.0s` timer) that grants a 100% client-side local delete token (`localStorage` only, zero server mutation) with `[ RESTORE (N) ]`.
+- **77Net Sponsor & Relay Cross-Links**: Configured in `public/index.html` (`https://sunsetmotel.pages.dev` and `https://justiceforozob.pages.dev`) for easy swapping if Cloudflare Pages subdomains change.
 - **Isomorphic Moderation (`public/js/moderation.js`)**: Shared pure-ESM validation running in both browser and Cloudflare Pages Functions — 140 Unicode code-point limit, anti-bypass link blocker, and profanity/slur filter.
 - **Atomic D1 Rate Limiting (`functions/_lib/db.js`)**: Single-statement atomic `INSERT ... SELECT ... RETURNING` enforcing 3s cooldown, 8 messages / 60s rolling window, and 30s duplicate guard using salted SHA-256 IP hashes (IPv6 normalized to `/64`).
 - **Adaptive Free-Tier Polling (`public/js/chat-client.js`)**: Polls `/api/messages?after=<id>` every `3s`, backing off `3s -> 6s -> 12s -> 20s` on quiet periods (`204 No Content`), resetting on send/focus, and pausing completely when `document.hidden`.
