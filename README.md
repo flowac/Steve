@@ -41,7 +41,7 @@ npm run check
    ```
 4. **Configure the required production secret (`RATE_LIMIT_SALT`):**
    ```bash
-   npx wrangler pages secret put RATE_LIMIT_SALT --project-name justice-for-steve
+   npx wrangler pages secret put RATE_LIMIT_SALT --project-name justiceforsteve
    ```
    *(Production fails closed with HTTP `500` if `RATE_LIMIT_SALT` is unset.)*
 5. **Deploy to Cloudflare Pages:**
